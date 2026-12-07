@@ -8,6 +8,8 @@ NSF-funded research on whether quantum computing can improve classification of t
 
 📄 **Full-resolution poster:** [tnbc_quantum_encoding_poster.pdf](tnbc_quantum_encoding_poster.pdf)
 
+> **Note:** The poster covers feature selection and quantum encoding (steps 2–4 below). The data pipeline, variational quantum classifier (VQC), hybrid quantum-classical model, and benchmark (steps 1, 5, and 6) were completed later in the same internship and are not on the poster.
+
 ## Background
 
 TNBC cells test negative for estrogen receptors, progesterone receptors, and HER2 protein, so patients lack access to the most effective targeted treatments. TNBC also disproportionately affects African American women due to a combination of genetic and systemic healthcare factors. This project explores how quantum encoding of clinical features can support TNBC prediction.
@@ -36,7 +38,7 @@ TNBC cells test negative for estrogen receptors, progesterone receptors, and HER
 | Hybrid quantum-classical | 61.3% |
 | Classical Random Forest | **71.7%** |
 
-The classical baseline outperformed the hybrid model, so current quantum approaches did not offer an advantage on this data. The poster covers the encoding stage; the pipeline, VQC, and benchmark were completed during the same internship.
+The classical baseline outperformed the hybrid model, so current quantum approaches did not offer an advantage on this data.
 
 ## Next steps
 
