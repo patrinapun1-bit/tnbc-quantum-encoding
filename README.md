@@ -8,7 +8,7 @@ NSF-funded research on whether quantum computing can improve classification of t
 
 📄 **Full-resolution poster:** [tnbc_quantum_encoding_poster.pdf](tnbc_quantum_encoding_poster.pdf)
 
-> **Note:** The poster covers feature selection and quantum encoding (steps 2–4 below). The data pipeline, variational quantum classifier (VQC), hybrid quantum-classical model, and benchmark (steps 1, 5, and 6) were completed later in the same internship and are not on the poster.
+> **Note:** The poster covers feature selection and quantum encoding (steps 1–4 below). The data pipeline, variational quantum classifier (VQC), hybrid quantum-classical model, and benchmark (step 5 and 6) were completed later in the same internship and are not on the poster.
 
 ## Background
 
