@@ -2,7 +2,7 @@
 
 **CRA DREU-QIS Summer Research Program 2026** · University of Maryland Baltimore County | Meharry Medical College
 
-Research poster on encoding clinical features of triple-negative breast cancer (TNBC) as quantum states, as a first step toward a hybrid quantum-classical prediction model.
+NSF-funded research on whether quantum computing can improve classification of triple-negative breast cancer (TNBC), from data preparation through quantum encoding to a benchmark against classical models.
 
 ![Research poster](poster_preview.jpg)
 
@@ -14,11 +14,12 @@ TNBC cells test negative for estrogen receptors, progesterone receptors, and HER
 
 ## What I did
 
-- **Data:** Worked with a harmonized clinical dataset combining cBioPortal and SEER (imputed) records.
-- **Feature selection:** Chose three clinically important features for this proof of concept: **tumor size**, **tumor stage**, and **age**.
-- **Normalization:** Scaled each feature to the range 0 to 1 with min-max normalization.
-- **Angle encoding:** Mapped each normalized value to a rotation angle θ = π · x_norm and applied an R_Y(θ) rotation, producing the quantum state |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩.
-- **Interpretation:** Calculated measurement probabilities with the Born rule and visualized each encoded state on the Bloch sphere.
+1. **Data pipeline:** Built a pandas ETL pipeline to clean, preprocess, and merge two independent TNBC clinical-genomic datasets (cBioPortal and SEER, 30K+ records), handling missing values and keeping patient data confidential throughout.
+2. **Feature selection:** Chose three features for quantum encoding from my own analysis of the data: **tumor size**, **tumor stage**, and **age**.
+3. **Validation:** Checked the choice with SHAP on Random Forest and XGBoost models. All three ranked among the six most influential predictors (survival months, age, tumor size, tumor stage, race, and lymph nodes).
+4. **Angle encoding:** Scaled each feature to 0–1 with min-max normalization, mapped it to a rotation angle θ = π · x_norm, and applied an R_Y(θ) rotation in Qiskit, producing |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩. Verified each state with Born-rule probabilities and Bloch sphere plots.
+5. **Modeling:** Merged the encoded features back into the dataset, then implemented a variational quantum classifier (VQC) and a hybrid quantum-classical model.
+6. **Benchmarking:** Compared the hybrid model against a classical Random Forest baseline.
 
 ### Example encodings
 
@@ -30,11 +31,16 @@ TNBC cells test negative for estrogen receptors, progesterone receptors, and HER
 
 ## Results
 
-The team connected the quantum-encoded features to **SHAP (SHapley Additive exPlanations)** analysis to see which features matter most for TNBC prediction. SHAP identified six influential features: survival months, age, tumor size, tumor stage, race, and nodes. All three features I selected were among them. The remaining SHAP-identified features are candidates for future work.
+| Model | Accuracy |
+|---|---|
+| Hybrid quantum-classical | 61.3% |
+| Classical Random Forest | **71.7%** |
+
+The classical baseline outperformed the hybrid model, so current quantum approaches did not offer an advantage on this data. The poster covers the encoding stage; the pipeline, VQC, and benchmark were completed during the same internship.
 
 ## Next steps
 
-The encoded quantum states are designed to feed into an **A-QLSTM-A** model, a hybrid architecture combining attention mechanisms, quantum computing, and Long Short-Term Memory (LSTM) networks, for TNBC prediction.
+Expand the encoding beyond three features (adding survival months, race, and lymph nodes) and test whether the A-QLSTM-A architecture, which combines attention mechanisms, quantum computing, and LSTM networks, can close the gap with classical baselines.
 
 ## Note on code and data
 
@@ -44,4 +50,4 @@ The patient data is sensitive, so the dataset and code are shared only within th
 
 Thanks to the CRA DREU-QIS Summer Research Program 2026, and to Dr. Pushpita Chatterjee and Jaclyn Claiborne at Meharry Medical College for their mentorship, support, and collaboration.
 
-**Skills:** quantum state encoding, Qiskit, data preprocessing and normalization, SHAP model interpretation, clinical data (cBioPortal, SEER)
+**Skills:** pandas ETL, feature selection, SHAP, Random Forest, XGBoost, Qiskit, angle encoding, variational quantum classifiers, clinical data (cBioPortal, SEER)
