@@ -18,7 +18,7 @@ TNBC cells test negative for estrogen receptors, progesterone receptors, and HER
 
 1. **Data pipeline:** Built a pandas ETL pipeline to clean, preprocess, and merge two independent TNBC clinical-genomic datasets (cBioPortal and SEER, 30K+ records), handling missing values and keeping patient data confidential throughout.
 2. **Feature selection:** Chose three features for quantum encoding from my own analysis of the data: **tumor size**, **tumor stage**, and **age**.
-3. **Validation:** Checked the choice with SHAP on Random Forest and XGBoost models. All three ranked among the six most influential predictors (survival months, age, tumor size, tumor stage, race, and lymph nodes).
+3. **Validation:** The team checked my choice with SHAP on Random Forest and XGBoost models. All three of my features ranked among the six most influential predictors (survival months, age, tumor size, tumor stage, race, and lymph nodes).
 4. **Angle encoding:** Scaled each feature to 0–1 with min-max normalization, mapped it to a rotation angle θ = π · x_norm, and applied an R_Y(θ) rotation in Qiskit, producing |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩. Verified each state with Born-rule probabilities and Bloch sphere plots.
 5. **Modeling:** Merged the encoded features back into the dataset, then implemented a variational quantum classifier (VQC) and a hybrid quantum-classical model.
 6. **Benchmarking:** Compared the hybrid model against a classical Random Forest baseline.
